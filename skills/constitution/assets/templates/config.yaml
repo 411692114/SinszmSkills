@@ -1,0 +1,29 @@
+schema: spec-driven
+
+context: |
+  所有 OpenSpec 制品（proposal/specs/design/tasks）与代码注释、commit message
+  一律使用简体中文。
+  治理规则以根目录 constitution.md 与 AGENTS.md 为准：无提案不编码；
+  归档前必须执行 verify（需 expanded profile，含 prd.md/design-test.md 时一并核对）；
+  prd.md、design-test.md 为条件制品，不强制生成。
+  数据库变更必须交付独立 SQL 脚本（如 ./sql/YYYY-MM-DD.更新.sql），
+  风格对齐既有脚本（裸 DDL + 反引号 + COMMENT）。
+  测试先行：新增/修复类 tasks.md 的首组编码任务必须是"先写失败测试"。
+  不改变外部行为或缺陷验证依赖 DB/Docker/内网环境的任务，须在 tasks.md 中
+  显式标注"转人工验证"并列出验证步骤，禁止静默留空。
+
+rules:
+  proposal:
+    - 必须包含「不做什么（Out of Scope）」小节，写明业务边界（宪法 §4.4 YAGNI）
+    - 保持 500 字以内，聚焦动机与范围，不展开技术选型
+  specs:
+    - 每条 Requirement 用 SHALL/MUST 措辞，且至少一个 WHEN/THEN 场景
+    - 只写外部可观察行为，不写实现细节（实现归 design.md）
+  design:
+    - 必须包含「决策记录」小节，逐条编号说明关键取舍及理由
+    - 涉及接口时给出端点表（路径/方法/入参/出参/权限）
+  tasks:
+    - 按模块分组编号（1.1、1.2…），每组末尾附验证命令
+    - 依赖运行环境（DB、Docker、内网）无法本机验证的任务，任务行内注明降级口径
+
+# Per-operation guidance (optional)：apply/archive 的操作建议，需要时按模板注释格式追加

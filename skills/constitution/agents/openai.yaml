@@ -1,0 +1,7 @@
+interface:
+  display_name: "Constitution"
+  short_description: "Initialize project rules and adapt agent harnesses"
+  icon_small: "./assets/icon.jpg"
+  icon_large: "./assets/icon.jpg"
+  brand_color: "#111827"
+  default_prompt: "Use $constitution to initialize this project's governance files and adapt its rule entry points for available agent harnesses."

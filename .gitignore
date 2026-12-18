@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Generated distributions
+build/
+*.zip
+
+# Local environment and secrets
+.env
+.env.*
+*.local
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
