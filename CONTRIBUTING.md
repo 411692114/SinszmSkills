@@ -9,6 +9,8 @@ python scripts/new_skill.py my-skill \
 
 按需传入 `--resources scripts,references,assets` 创建资源目录，然后编辑 `skills/my-skill/SKILL.md`。
 
+脚手架会同时生成 `skills/my-skill/.codex-plugin/plugin.json`（Codex 插件清单）并刷新 `.agents/plugins/marketplace.json`（Codex 插件市场清单，新技能即成为一个可搜索的插件）。两者都是生成物，不要手工编辑；手工创建或修改技能后运行 `python scripts/sync_marketplace.py` 重新生成。
+
 ## 质量标准
 
 1. **可发现**：`description` 清楚区分该技能与相似能力，不堆砌关键词。
@@ -23,6 +25,8 @@ python scripts/new_skill.py my-skill \
 python scripts/validate_skills.py
 python -m unittest discover -s tests -v
 ```
+
+`validate_skills.py` 默认还会检查 Codex 插件市场清单（`.agents/plugins/marketplace.json` 与各技能的 `.codex-plugin/plugin.json`）是否与 `skills/` 同步；不同步时按提示运行 `python scripts/sync_marketplace.py`。
 
 如需平台导入包：
 

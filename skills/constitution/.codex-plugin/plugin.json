@@ -1,0 +1,23 @@
+{
+  "name": "constitution",
+  "version": "4.0.0",
+  "description": "初始化或同步项目的宪法与协作约束文件（AGENTS.md、constitution.md、OpenSpec config.yaml），并检测 Codex、ChatGPT、WorkBuddy、Trae、Qoder、Qwen Code、OpenCode 等 Agent/Harness 的规则读取方式，生成或校验对应适配（如 QWEN.md、.trae/rules、.qoder/rules）。适用于新项目规范落地、更新统一治理模板，或修复不同工具未读取项目规则的问题。",
+  "author": {
+    "name": "Sinszm",
+    "url": "https://github.com/411692114"
+  },
+  "homepage": "https://github.com/411692114/SinszmSkills",
+  "repository": "https://github.com/411692114/SinszmSkills",
+  "skills": "./.",
+  "interface": {
+    "displayName": "项目宪法规范同步",
+    "shortDescription": "初始化或同步项目的宪法与协作约束文件（AGENTS.md、constitution.md、OpenSpec config.yaml），并检测 Codex、ChatGPT、WorkBuddy、Trae、Qoder、Qwen Code、Ope…",
+    "longDescription": "初始化或同步项目的宪法与协作约束文件（AGENTS.md、constitution.md、OpenSpec config.yaml），并检测 Codex、ChatGPT、WorkBuddy、Trae、Qoder、Qwen Code、OpenCode 等 Agent/Harness 的规则读取方式，生成或校验对应适配（如 QWEN.md、.trae/rules、.qoder/rules）。适用于新项目规范落地、更新统一治理模板，或修复不同工具未读取项目规则的问题。",
+    "developerName": "Sinszm",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://github.com/411692114/SinszmSkills",
+    "composerIcon": "./assets/icon.jpg",
+    "logo": "./assets/icon.jpg"
+  }
+}

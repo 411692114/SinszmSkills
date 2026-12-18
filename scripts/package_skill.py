@@ -27,7 +27,7 @@ EXCLUDED_NAMES = {
     ".gitkeep",
     "Thumbs.db",
 }
-EXCLUDED_DIRS = {".git", "__pycache__"}
+EXCLUDED_DIRS = {".git", "__pycache__", ".codex-plugin"}
 EXCLUDED_SUFFIXES = {".pyc", ".pyo"}
 
 

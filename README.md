@@ -16,6 +16,8 @@
 
 ```text
 .
+├─ .agents/plugins/
+│  └─ marketplace.json           # Codex 插件市场清单（生成物：每个技能一个插件）
 ├─ skills/                       # 唯一源码目录：一个子目录即一个可发布技能
 │  └─ README.md                  # 目录约定，会校验时被忽略
 ├─ templates/
@@ -23,7 +25,8 @@
 ├─ scripts/
 │  ├─ skilllib.py                # 共享解析与校验逻辑
 │  ├─ new_skill.py               # 创建技能脚手架
-│  ├─ validate_skills.py         # 校验技能包
+│  ├─ validate_skills.py         # 校验技能包与 Codex 市场清单
+│  ├─ sync_marketplace.py        # 从 skills/ 生成 Codex 插件市场清单
 │  └─ package_skill.py           # 生成平台导入用 ZIP
 ├─ docs/
 │  ├─ architecture.md            # 架构与演进边界
@@ -78,21 +81,37 @@ python scripts/package_skill.py --all
 
 ## 在 Codex 中作为插件市场使用
 
-仓库根目录同时是一份 Codex 插件市场声明，可直接被 `codex plugin` 加载：
+仓库根目录就是一份 Codex 插件市场：`skills/` 下的**每个技能各自登记为一个独立插件**，可以单独搜索、安装和卸载；插件根目录就是技能目录 `skills/<name>/` 本身，技能依然只有一份源码。
 
-- `.agents/plugins/marketplace.json`：市场清单，市场名 `sinszmskills`，声明名为 `sinszm-skills` 的插件；
-- `.codex-plugin/plugin.json`：插件清单，`skills` 指向 `./skills/`，只引用不复制技能源码。
+- `.agents/plugins/marketplace.json`：市场清单，市场名 `sinszmskills`，每个技能对应一条插件记录；
+- `skills/<name>/.codex-plugin/plugin.json`：该技能的 Codex 插件清单，`skills` 写成 `./.`（插件根目录自身即技能目录）；
+- 两者都是生成物，由 `scripts/sync_marketplace.py` 从 `skills/` 生成，不要手改。
 
 ```bash
-# 添加市场：Git 源（需仓库已推送本清单）或本地克隆路径
+# 添加市场：Git 源（仓库需已推送本清单）或本地克隆路径
 codex plugin marketplace add 411692114/SinszmSkills --ref main
 codex plugin marketplace add <本地仓库路径>
 
-# 安装插件；随后技能以 `sinszm-skills:<skill>` 出现在 Codex 技能列表（当前为 sinszm-skills:constitution）
-codex plugin add sinszm-skills@sinszmskills
+# 浏览、搜索市场里的插件
+codex plugin list --available
+
+# 安装插件；随后技能以 <plugin>:<skill> 出现在 Codex 技能列表（当前为 constitution:constitution）
+codex plugin add constitution@sinszmskills
 ```
 
-修改 `skills/` 后重新执行 `codex plugin add sinszm-skills@sinszmskills` 即可刷新已安装副本；Git 市场可先执行 `codex plugin marketplace upgrade` 刷新市场快照，并按需更新 `.codex-plugin/plugin.json` 的 `version`。卸载：`codex plugin remove sinszm-skills@sinszmskills`、`codex plugin marketplace remove sinszmskills`。
+插件卡片的信息直接取自技能自身：`version` 取 `SKILL.md` 的 `metadata.version`（缺省 `0.1.0`），显示名取 `metadata.display-name` / `display-name-en`（缺省由目录名推导），描述取 frontmatter 的 `description`，图标取 `assets/icon.*`。
+
+新增或修改技能后刷新市场：
+
+```bash
+python scripts/new_skill.py my-skill --description "..."   # 自动写入插件清单并刷新市场清单
+python scripts/sync_marketplace.py                          # 手工修改技能后重新生成
+python scripts/sync_marketplace.py --check                  # 只校验是否同步（validate_skills.py 也会检查）
+```
+
+然后重新安装对应插件即可刷新已安装副本：`codex plugin add my-skill@sinszmskills`（Git 市场可先执行 `codex plugin marketplace upgrade`）。卸载：`codex plugin remove my-skill@sinszmskills`、`codex plugin marketplace remove sinszmskills`。
+
+> Codex 会递归扫描插件目录，因此技能子目录（如 `references/`）内不要再放名为 `SKILL.md` 的文件，否则会被当成另一个技能；`validate_skills.py` 会把这种情况判为错误。
 
 ## 跨平台交付
 
@@ -109,6 +128,7 @@ codex plugin add sinszm-skills@sinszmskills
 ## 开发约束
 
 - 技能目录保持扁平，目录名与 frontmatter 的 `name` 完全一致。
+- `.agents/plugins/marketplace.json` 与 `skills/<name>/.codex-plugin/plugin.json` 是 Codex 插件市场清单，由 `scripts/sync_marketplace.py` 生成，不要手工编辑；新增或修改技能后重新生成并提交。
 - 默认不提交 `dist/` 生成物、密钥、个人绝对路径或本机平台安装副本；当前明确纳入发布的 `dist/constitution.zip` 是例外，修改技能后必须重新生成并同步提交。
 - 修改技能后运行校验与测试；修改脚本后同时补充或更新 `tests/`。
 - 仓库协作约定见 [AGENTS.md](AGENTS.md)，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。

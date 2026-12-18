@@ -16,7 +16,7 @@
 
 | 平台 | 核心格式 | 建议接入方式 | 注意事项 |
 | --- | --- | --- | --- |
-| Codex | Agent Skills：`SKILL.md` + 可选资源与 `agents/openai.yaml` | 通过仓库根目录的 Codex 插件市场安装（见 README），或复制技能目录到项目级/用户级技能目录 | `agents/openai.yaml` 属于可选增强，不要让核心流程依赖它 |
+| Codex | Agent Skills：`SKILL.md` + 可选资源与 `agents/openai.yaml` | 通过仓库根目录的 Codex 插件市场安装（每个技能一个插件，见 README），或复制技能目录到项目级/用户级技能目录 | 插件清单 `.codex-plugin/plugin.json` 由 `sync_marketplace.py` 生成；`agents/openai.yaml` 属于可选增强，不要让核心流程依赖它 |
 | ChatGPT | Agent Skills / 技能包 | 通过技能管理界面上传或创建，必要时先打包 ZIP | 上传入口与 ZIP 目录层级要求可能随版本变化，导入后检查 `SKILL.md` 是否位于技能根目录 |
 | WorkBuddy | `SKILL.md` 技能目录，客户端支持导入 | 项目/用户技能目录或客户端导入 | 以当前客户端允许的目录结构和导入方式为准 |
 | Trae | Agent Skills 技能目录 | 项目/用户技能目录或 IDE 技能管理入口 | 不同版本的技能管理入口可能变化，导入后确认技能可被检索 |

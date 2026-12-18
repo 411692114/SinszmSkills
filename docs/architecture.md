@@ -41,6 +41,7 @@ skills/             canonical Agent Skill packages  ──►  validate_skills.p
 - ZIP 打包默认保留技能顶层目录；如目标平台要求 `SKILL.md` 位于压缩包根目录，可使用 `--flat`。
 - 若某个平台需要特殊的 manifest、字段映射或目录结构，新增 `adapters/<platform>/`，并让适配器读取 `skills/<name>/` 后生成平台产物。
 - 平台差异不应回灌到核心技能。只有“缺失该平台能力时如何降级”的必要提示可以留在技能正文中。
+- Codex 插件市场清单同样属于生成层：`scripts/sync_marketplace.py` 从 `skills/` 生成 `.agents/plugins/marketplace.json` 与每个技能的 `.codex-plugin/plugin.json`（每个技能一个插件，插件根目录即技能目录）。这些清单需要提交，并与 `skills/` 保持同步。
 
 ## 兼容性边界
 

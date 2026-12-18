@@ -17,5 +17,7 @@ jobs:
           python-version: "3.12"
       - name: Validate skills
         run: python scripts/validate_skills.py
+      - name: Check Codex marketplace manifests
+        run: python scripts/sync_marketplace.py --check
       - name: Run tooling tests
         run: python -m unittest discover -s tests -v

@@ -5,16 +5,19 @@
   },
   "plugins": [
     {
-      "name": "sinszm-skills",
+      "name": "constitution",
       "source": {
         "source": "local",
-        "path": "."
+        "path": "./skills/constitution"
       },
       "policy": {
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Productivity",
+      "interface": {
+        "displayName": "项目宪法规范同步"
+      }
     }
   ]
 }

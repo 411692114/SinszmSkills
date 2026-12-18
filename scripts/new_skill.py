@@ -15,6 +15,7 @@ from skilllib import (
     validate_skill,
     validate_skill_name,
 )
+from sync_marketplace import sync_repository, write_plugin_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SKILLS_ROOT = ROOT / "skills"
@@ -103,6 +104,9 @@ def create_skill(
         with (resource_dir / ".gitkeep").open("w", encoding="utf-8", newline="\n"):
             pass
 
+    # 技能目录同时是 Codex 插件根目录：写好该技能的插件清单。
+    write_plugin_manifest(skill_dir)
+
     return skill_dir
 
 
@@ -153,6 +157,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print("校验结果：通过")
+    if Path(args.path).expanduser().resolve() == DEFAULT_SKILLS_ROOT.resolve():
+        synced = sync_repository(ROOT)
+        print("已同步 Codex 插件市场清单：新技能已成为市场里的独立插件")
+        for path in synced["written"]:
+            print(f"  已更新：{path.as_posix()}")
     print(f"下一步：编辑 {_display_path(skill_dir / 'SKILL.md')}")
     return 0
 

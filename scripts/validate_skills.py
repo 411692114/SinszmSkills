@@ -13,6 +13,7 @@ from skilllib import (
     discover_skills,
     validate_skill,
 )
+from sync_marketplace import check_repository
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SKILLS_ROOT = ROOT / "skills"
@@ -94,6 +95,16 @@ def main(argv: list[str] | None = None) -> int:
     for result in results:
         print_result(result, args.strict)
 
+    marketplace_problems: list[str] = []
+    if not args.paths:
+        marketplace_problems = check_repository(ROOT)
+        if marketplace_problems:
+            print("[FAIL] Codex 插件市场清单")
+            for problem in marketplace_problems:
+                print(f"  ERROR: {problem}")
+        else:
+            print("[OK] Codex 插件市场清单与 skills/ 同步（每个技能一个插件）")
+
     failed = sum(
         1
         for result in results
@@ -105,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         f"\n共检查 {len(results)} 个技能：{passed} 个通过，{failed} 个失败，"
         f"{warnings} 个警告。"
     )
-    return 1 if failed or path_errors else 0
+    return 1 if failed or path_errors or marketplace_problems else 0
 
 
 if __name__ == "__main__":
