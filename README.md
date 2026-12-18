@@ -76,6 +76,24 @@ python scripts/new_skill.py my-skill \
 python scripts/package_skill.py --all
 ```
 
+## 在 Codex 中作为插件市场使用
+
+仓库根目录同时是一份 Codex 插件市场声明，可直接被 `codex plugin` 加载：
+
+- `.agents/plugins/marketplace.json`：市场清单，市场名 `sinszmskills`，声明名为 `sinszm-skills` 的插件；
+- `.codex-plugin/plugin.json`：插件清单，`skills` 指向 `./skills/`，只引用不复制技能源码。
+
+```bash
+# 添加市场：Git 源（需仓库已推送本清单）或本地克隆路径
+codex plugin marketplace add 411692114/SinszmSkills --ref main
+codex plugin marketplace add <本地仓库路径>
+
+# 安装插件；随后技能以 `sinszm-skills:<skill>` 出现在 Codex 技能列表（当前为 sinszm-skills:constitution）
+codex plugin add sinszm-skills@sinszmskills
+```
+
+修改 `skills/` 后重新执行 `codex plugin add sinszm-skills@sinszmskills` 即可刷新已安装副本；Git 市场可先执行 `codex plugin marketplace upgrade` 刷新市场快照，并按需更新 `.codex-plugin/plugin.json` 的 `version`。卸载：`codex plugin remove sinszm-skills@sinszmskills`、`codex plugin marketplace remove sinszmskills`。
+
 ## 跨平台交付
 
 核心交付物始终是 `skills/<skill-name>/` 目录本身：

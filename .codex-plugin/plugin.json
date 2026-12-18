@@ -1,0 +1,38 @@
+{
+  "name": "sinszm-skills",
+  "version": "0.1.0",
+  "description": "SinszmSkills：面向 Codex 等智能体的跨平台 Agent Skills 技能库。当前包含 constitution：初始化项目宪法、协作规范与 OpenSpec 配置，并为不同 Agent/Harness 适配规则读取入口。",
+  "author": {
+    "name": "Sinszm",
+    "url": "https://github.com/411692114"
+  },
+  "homepage": "https://github.com/411692114/SinszmSkills",
+  "repository": "https://github.com/411692114/SinszmSkills",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "constitution",
+    "openspec",
+    "governance",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "SinszmSkills",
+    "shortDescription": "跨平台 Agent 技能库：项目宪法与协作规范",
+    "longDescription": "SinszmSkills 以 Agent Skills 开放格式维护跨平台技能：skills/<name>/ 是唯一事实来源，本插件直接引用 skills/ 目录。当前内置 constitution：初始化项目宪法、AGENTS.md 与 OpenSpec 配置，并检测、生成或同步 Codex、ChatGPT、Trae、Qwen Code、OpenCode 等环境的规则读取入口。",
+    "developerName": "Sinszm",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "websiteURL": "https://github.com/411692114/SinszmSkills",
+    "brandColor": "#111827",
+    "defaultPrompt": [
+      "使用 constitution 技能为当前项目初始化 AGENTS.md、constitution.md 与 OpenSpec 配置，并适配规则读取入口"
+    ],
+    "composerIcon": "./skills/constitution/assets/icon.jpg",
+    "logo": "./skills/constitution/assets/icon.jpg",
+    "screenshots": []
+  }
+}
