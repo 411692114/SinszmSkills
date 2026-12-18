@@ -37,7 +37,7 @@ skills/             canonical Agent Skill packages  ──►  validate_skills.p
 
 ### 3. 分发层：`dist/` 与未来的 `adapters/`
 
-- `dist/` 是可丢弃的构建产物，不提交到 Git。
+- `dist/` 默认是可丢弃的构建产物，不提交到 Git；被维护者明确纳入仓库发布的产物（当前为 `dist/constitution.zip`）是例外，必须由 `package_skill.py` 重新生成并与 `skills/` 保持同步。
 - ZIP 打包默认保留技能顶层目录；如目标平台要求 `SKILL.md` 位于压缩包根目录，可使用 `--flat`。
 - 若某个平台需要特殊的 manifest、字段映射或目录结构，新增 `adapters/<platform>/`，并让适配器读取 `skills/<name>/` 后生成平台产物。
 - 平台差异不应回灌到核心技能。只有“缺失该平台能力时如何降级”的必要提示可以留在技能正文中。

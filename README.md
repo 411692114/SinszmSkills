@@ -84,11 +84,13 @@ python scripts/package_skill.py --all
 2. 通过界面上传技能的平台，使用 `package_skill.py` 生成的 ZIP，或按平台要求选择技能目录。
 3. 仅当平台需要字段转换或目录重组时，才新增 `adapters/<platform>/`；适配器属于生成层，不反向修改 `skills/`。
 
+仓库当前保留发布包 `dist/constitution.zip`，便于直接下载或上传；它由 `package_skill.py` 从 `skills/constitution/` 生成，修改技能后应重新打包。
+
 具体发布方式、可移植性边界和接入注意事项见 [docs/platform-compatibility.md](docs/platform-compatibility.md)。
 
 ## 开发约束
 
 - 技能目录保持扁平，目录名与 frontmatter 的 `name` 完全一致。
-- 不提交 `dist/`、ZIP、密钥、个人绝对路径或本机平台安装副本。
+- 默认不提交 `dist/` 生成物、密钥、个人绝对路径或本机平台安装副本；当前明确纳入发布的 `dist/constitution.zip` 是例外，修改技能后必须重新生成并同步提交。
 - 修改技能后运行校验与测试；修改脚本后同时补充或更新 `tests/`。
 - 仓库协作约定见 [AGENTS.md](AGENTS.md)，贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。

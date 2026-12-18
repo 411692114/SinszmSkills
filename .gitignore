@@ -10,7 +10,8 @@ venv/
 
 # Generated distributions
 build/
-*.zip
+dist/*
+!dist/constitution.zip
 
 # Local environment and secrets
 .env

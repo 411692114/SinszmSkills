@@ -30,4 +30,4 @@ python -m unittest discover -s tests -v
 python scripts/package_skill.py my-skill
 ```
 
-`dist/` 是生成物，不提交到版本库。若技能只支持部分平台，请在 `docs/platform-compatibility.md` 中补充说明。
+`dist/` 默认是生成物，不提交到版本库。维护者明确纳入发布的 ZIP（当前为 `dist/constitution.zip`）可以提交，但必须用 `package_skill.py` 重新生成，并确保与 `skills/` 同步。若技能只支持部分平台，请在 `docs/platform-compatibility.md` 中补充说明。
